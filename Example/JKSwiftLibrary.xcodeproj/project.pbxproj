@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		07BED8042D03000D00493C77 /* Devices.json in Resources */ = {isa = PBXBuildFile; fileRef = 07BED8012D03000D00493C77 /* Devices.json */; };
+		07BED8052D03000D00493C77 /* Devices2.json in Resources */ = {isa = PBXBuildFile; fileRef = 07BED8022D03000D00493C77 /* Devices2.json */; };
+		07BED8062D03000D00493C77 /* Devices3.json in Resources */ = {isa = PBXBuildFile; fileRef = 07BED8032D03000D00493C77 /* Devices3.json */; };
 		54BF69A2EA1BDF458CB34A0F /* Pods_JKSwiftLibrary_Tests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 91EEE78D8895F4F5A80E5EF4 /* Pods_JKSwiftLibrary_Tests.framework */; };
 		607FACD61AFB9204008FA782 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD51AFB9204008FA782 /* AppDelegate.swift */; };
 		607FACD81AFB9204008FA782 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD71AFB9204008FA782 /* ViewController.swift */; };
@@ -28,6 +31,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		07BED8012D03000D00493C77 /* Devices.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Devices.json; sourceTree = "<group>"; };
+		07BED8022D03000D00493C77 /* Devices2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Devices2.json; sourceTree = "<group>"; };
+		07BED8032D03000D00493C77 /* Devices3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Devices3.json; sourceTree = "<group>"; };
 		607FACD01AFB9204008FA782 /* JKSwiftLibrary_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JKSwiftLibrary_Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		607FACD41AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		607FACD51AFB9204008FA782 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -95,6 +101,9 @@
 			children = (
 				607FACD51AFB9204008FA782 /* AppDelegate.swift */,
 				607FACD71AFB9204008FA782 /* ViewController.swift */,
+				07BED8012D03000D00493C77 /* Devices.json */,
+				07BED8022D03000D00493C77 /* Devices2.json */,
+				07BED8032D03000D00493C77 /* Devices3.json */,
 				607FACD91AFB9204008FA782 /* Main.storyboard */,
 				607FACDC1AFB9204008FA782 /* Images.xcassets */,
 				607FACDE1AFB9204008FA782 /* LaunchScreen.xib */,
@@ -245,6 +254,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				07BED8042D03000D00493C77 /* Devices.json in Resources */,
+				07BED8052D03000D00493C77 /* Devices2.json in Resources */,
+				07BED8062D03000D00493C77 /* Devices3.json in Resources */,
 				607FACDB1AFB9204008FA782 /* Main.storyboard in Resources */,
 				607FACE01AFB9204008FA782 /* LaunchScreen.xib in Resources */,
 				607FACDD1AFB9204008FA782 /* Images.xcassets in Resources */,

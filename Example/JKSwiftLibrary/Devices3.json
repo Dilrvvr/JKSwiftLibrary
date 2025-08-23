@@ -1,0 +1,74 @@
+[
+    {
+        "CompatibleAppVariant": null,
+        "CompatibleDeviceFallback": "AppleTV6,2",
+        "DeviceTraitSet": 4,
+        "Platform": "t8020",
+        "ProductDescription": "Apple TV 4K (2nd generation)",
+        "ProductType": "AppleTV11,1",
+        "Target": "j305ap",
+        "TargetType": "j305",
+        "TargetVariant": "ap",
+        "ThinningConfiguration": null
+    },
+    {
+        "CompatibleAppVariant": null,
+        "CompatibleDeviceFallback": "AppleTV11,1",
+        "DeviceTraitSet": 3,
+        "Platform": "t8110",
+        "ProductDescription": "Apple TV 4K (3rd generation)",
+        "ProductType": "AppleTV14,1",
+        "Target": "j255ap",
+        "TargetType": "j255",
+        "TargetVariant": "ap",
+        "ThinningConfiguration": null
+    },
+    {
+        "CompatibleAppVariant": null,
+        "CompatibleDeviceFallback": null,
+        "DeviceTraitSet": 1,
+        "Platform": "t7000",
+        "ProductDescription": "Apple TV",
+        "ProductType": "AppleTV5,3",
+        "Target": "j42dap",
+        "TargetType": "j42d",
+        "TargetVariant": "ap",
+        "ThinningConfiguration": null
+    },
+    {
+        "CompatibleAppVariant": null,
+        "CompatibleDeviceFallback": "AppleTV5,3",
+        "DeviceTraitSet": 2,
+        "Platform": "t8011",
+        "ProductDescription": "Apple TV 4K",
+        "ProductType": "AppleTV6,2",
+        "Target": "j105aap",
+        "TargetType": "j105a",
+        "TargetVariant": "ap",
+        "ThinningConfiguration": null
+    },
+    {
+        "CompatibleAppVariant": null,
+        "CompatibleDeviceFallback": null,
+        "DeviceTraitSet": 1,
+        "Platform": "s5l8942x",
+        "ProductDescription": "AppleTV",
+        "ProductType": "AppleTV3,1",
+        "Target": "j33ap",
+        "TargetType": "j33",
+        "TargetVariant": "ap",
+        "ThinningConfiguration": null
+    },
+    {
+        "CompatibleAppVariant": null,
+        "CompatibleDeviceFallback": null,
+        "DeviceTraitSet": 1,
+        "Platform": "s5l8947x",
+        "ProductDescription": "AppleTV",
+        "ProductType": "AppleTV3,2",
+        "Target": "j33iap",
+        "TargetType": "j33i",
+        "TargetVariant": "ap",
+        "ThinningConfiguration": null
+    }
+]

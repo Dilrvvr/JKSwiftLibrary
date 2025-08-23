@@ -123,7 +123,7 @@ public struct JKDeviceUtility {
             return "Simulator"
         }
         
-        return UnknownText + "(\(deviceIdentifier)"
+        return UnknownText + "(\(deviceIdentifier))"
     }()
     
     /// 设备硬件标识 e.g. @"iPhone13,2", @"iPhone13,3"
@@ -257,6 +257,11 @@ public struct JKDeviceUtility {
             "iPhone16,1" : "iPhone 15 Pro",
             "iPhone16,2" : "iPhone 15 Pro Max",
             
+            "iPhone17,1" : "iPhone 16 Pro",
+            "iPhone17,2" : "iPhone 16 Pro Max",
+            "iPhone17,3" : "iPhone 16",
+            "iPhone17,4" : "iPhone 16 Plus",
+            
             
             // iPod touch
             
@@ -335,6 +340,9 @@ public struct JKDeviceUtility {
             "iPad14,1" : "iPad mini (6th generation)",
             "iPad14,2" : "iPad mini (6th generation)",
             
+            "iPad16,1" : "iPad mini (A17 Pro)",
+            "iPad16,2" : "iPad mini (A17 Pro)",
+            
             
             // iPad Air
             
@@ -353,6 +361,11 @@ public struct JKDeviceUtility {
             
             "iPad13,16" : "iPad Air (5th generation)",
             "iPad13,17" : "iPad Air (5th generation)",
+            
+            "iPad14,8" : "iPad Air 11-inch (M2)",
+            "iPad14,9" : "iPad Air 11-inch (M2)",
+            "iPad14,10" : "iPad Air 13-inch (M2)",
+            "iPad14,11" : "iPad Air 13-inch (M2)",
             
             
             // iPad Pro
@@ -410,6 +423,15 @@ public struct JKDeviceUtility {
             "iPad14,5-B" : "iPad Pro (12.9-inch) (6th generation)",
             "iPad14,6-A" : "iPad Pro (12.9-inch) (6th generation)",
             "iPad14,6-B" : "iPad Pro (12.9-inch) (6th generation)",
+            
+            "iPad16,3-A" : "iPad Pro 11-inch (M4)",
+            "iPad16,3-B" : "iPad Pro 11-inch (M4)",
+            "iPad16,4-A" : "iPad Pro 11-inch (M4)",
+            "iPad16,4-B" : "iPad Pro 11-inch (M4)",
+            "iPad16,5-A" : "iPad Pro 13-inch (M4)",
+            "iPad16,5-B" : "iPad Pro 13-inch (M4)",
+            "iPad16,6-A" : "iPad Pro 13-inch (M4)",
+            "iPad16,6-B" : "iPad Pro 13-inch (M4)",
             
             
             // Apple Watch
@@ -473,6 +495,11 @@ public struct JKDeviceUtility {
             
             "Watch7,5" : "Apple Watch Ultra 2",
             
+            "Watch7,8" : "Apple Watch Series 10 (GPS)",
+            "Watch7,9" : "Apple Watch Series 10 (GPS)",
+            "Watch7,10" : "Apple Watch Series 10 (GPS + Cellular)",
+            "Watch7,11" : "Apple Watch Series 10 (GPS + Cellular)",
+            
             
             // Apple TV
             
@@ -498,10 +525,11 @@ public struct JKDeviceUtility {
     }
     
     /// 打印 [设备硬件标识 : 型号名称] 对应字典
-    private func printDeviceIdentifier() {
+    public static func printDeviceIdentifier(fileName: String,
+                                             pathExtension: String? = "json") {
         
         // iOSDevices替换为对应的文件名称
-        guard let url = Bundle.main.url(forResource: "iOSDevices", withExtension: "json"),
+        guard let url = Bundle.main.url(forResource: fileName, withExtension: pathExtension),
               let jsonData = try? Data(contentsOf: url),
               let jsonArr = try? JSONSerialization.jsonObject(with: jsonData) as? [[String : Any]] else {
             
