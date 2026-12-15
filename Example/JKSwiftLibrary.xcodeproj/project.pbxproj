@@ -10,6 +10,7 @@
 		07BED8042D03000D00493C77 /* Devices.json in Resources */ = {isa = PBXBuildFile; fileRef = 07BED8012D03000D00493C77 /* Devices.json */; };
 		07BED8052D03000D00493C77 /* Devices2.json in Resources */ = {isa = PBXBuildFile; fileRef = 07BED8022D03000D00493C77 /* Devices2.json */; };
 		07BED8062D03000D00493C77 /* Devices3.json in Resources */ = {isa = PBXBuildFile; fileRef = 07BED8032D03000D00493C77 /* Devices3.json */; };
+		50F5CD482EDB31B8005BE35A /* BuildInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50F5CD472EDB31B8005BE35A /* BuildInfo.swift */; };
 		54BF69A2EA1BDF458CB34A0F /* Pods_JKSwiftLibrary_Tests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 91EEE78D8895F4F5A80E5EF4 /* Pods_JKSwiftLibrary_Tests.framework */; };
 		607FACD61AFB9204008FA782 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD51AFB9204008FA782 /* AppDelegate.swift */; };
 		607FACD81AFB9204008FA782 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD71AFB9204008FA782 /* ViewController.swift */; };
@@ -34,6 +35,7 @@
 		07BED8012D03000D00493C77 /* Devices.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Devices.json; sourceTree = "<group>"; };
 		07BED8022D03000D00493C77 /* Devices2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Devices2.json; sourceTree = "<group>"; };
 		07BED8032D03000D00493C77 /* Devices3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Devices3.json; sourceTree = "<group>"; };
+		50F5CD472EDB31B8005BE35A /* BuildInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildInfo.swift; sourceTree = "<group>"; };
 		607FACD01AFB9204008FA782 /* JKSwiftLibrary_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JKSwiftLibrary_Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		607FACD41AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		607FACD51AFB9204008FA782 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -101,6 +103,7 @@
 			children = (
 				607FACD51AFB9204008FA782 /* AppDelegate.swift */,
 				607FACD71AFB9204008FA782 /* ViewController.swift */,
+				50F5CD472EDB31B8005BE35A /* BuildInfo.swift */,
 				07BED8012D03000D00493C77 /* Devices.json */,
 				07BED8022D03000D00493C77 /* Devices2.json */,
 				07BED8032D03000D00493C77 /* Devices3.json */,
@@ -175,11 +178,13 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 607FACEF1AFB9204008FA782 /* Build configuration list for PBXNativeTarget "JKSwiftLibrary_Example" */;
 			buildPhases = (
+				50F5CD452EDB30C4005BE35A /* ShellScript */,
 				D919658DFAAD8F43654B9686 /* [CP] Check Pods Manifest.lock */,
 				607FACCC1AFB9204008FA782 /* Sources */,
 				607FACCD1AFB9204008FA782 /* Frameworks */,
 				607FACCE1AFB9204008FA782 /* Resources */,
 				918B1D8AC434ADB649B5DFC4 /* [CP] Embed Pods Frameworks */,
+				50F5CD462EDB3191005BE35A /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -295,6 +300,40 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
+		50F5CD452EDB30C4005BE35A /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "#!/bin/bash\n\n# 定义临时文件路径，用于存储编译开始时间\nBUILD_START_FILE=\"${TEMP_DIR}/build_start_time.txt\"\n\n# 如果文件已存在，先删除\nif [ -f \"$BUILD_START_FILE\" ]; then\n    rm -f \"$BUILD_START_FILE\"\n    echo \"🗑️  已删除旧的编译开始时间记录\"\nfi\n\n# 记录编译开始时间\nBUILD_START_DATE=$(date -u +\"%Y-%m-%d %H:%M:%S UTC\")\nBUILD_START_TIMESTAMP=$(date +%s)\n\n# 写入临时文件（格式：时间戳|可读时间）\necho \"${BUILD_START_TIMESTAMP}|${BUILD_START_DATE}\" > \"$BUILD_START_FILE\"\n\n# 验证写入是否成功\nif [ -f \"$BUILD_START_FILE\" ]; then\n    echo \"🚀 开始编译\"\n    echo \"⏰ 编译开始时间: $BUILD_START_DATE\"\n    echo \"📁 临时文件: $BUILD_START_FILE\"\nelse\n    echo \"⚠️  警告：编译开始时间记录失败\"\nfi\n";
+		};
+		50F5CD462EDB3191005BE35A /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "#!/bin/bash\n\n# 定义目标文件路径\nDESTINATION=\"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/BuildInfo.plist\"\n\n# 判断编译配置，如果是 Release（正式环境），则跳过\nif [ \"${CONFIGURATION}\" = \"Release\" ]; then\n    echo \"⚠️  Release 配置，跳过生成 BuildInfo.plist\"\n    \n    # 确保删除 Bundle 中已存在的 BuildInfo.plist\n    if [ -f \"$DESTINATION\" ]; then\n        rm -f \"$DESTINATION\"\n        echo \"🗑️  已删除 Release 包中的 BuildInfo.plist\"\n    fi\n    \n    exit 0\nfi\n\necho \"ℹ️  当前配置: ${CONFIGURATION}，开始生成 BuildInfo.plist\"\n\n# 如果文件已存在，先删除\nif [ -f \"$DESTINATION\" ]; then\n    rm -f \"$DESTINATION\"\n    echo \"🗑️  已删除旧的 BuildInfo.plist\"\nfi\n\n# 读取编译开始时间\nBUILD_START_FILE=\"${TEMP_DIR}/build_start_time.txt\"\nif [ -f \"$BUILD_START_FILE\" ]; then\n    BUILD_START_INFO=$(cat \"$BUILD_START_FILE\")\n    BUILD_START_TIMESTAMP=$(echo \"$BUILD_START_INFO\" | cut -d'|' -f1)\n    BUILD_START_DATE=$(echo \"$BUILD_START_INFO\" | cut -d'|' -f2)\nelse\n    BUILD_START_TIMESTAMP=\"0\"\n    BUILD_START_DATE=\"Unknown\"\n    echo \"⚠️  未找到编译开始时间文件\"\nfi\n\n# 获取 Git 基本信息\nGIT_COMMIT_HASH=$(git rev-parse HEAD 2>/dev/null || echo \"Unknown\")\nGIT_COMMIT_SHORT=$(git rev-parse --short HEAD 2>/dev/null || echo \"Unknown\")\nGIT_BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo \"Unknown\")\nGIT_COMMIT_MESSAGE=$(git log -1 --pretty=%B 2>/dev/null || echo \"No commit message\")\n\n# ===== 作者信息（Author - 谁写的代码）=====\nGIT_AUTHOR=$(git log -1 --pretty=%an 2>/dev/null || echo \"Unknown\")\nGIT_AUTHOR_EMAIL=$(git log -1 --pretty=%ae 2>/dev/null || echo \"Unknown\")\nGIT_AUTHOR_DATE=$(git log -1 --format=%ad --date=iso 2>/dev/null || echo \"Unknown\")\nGIT_AUTHOR_TIMESTAMP=$(git log -1 --format=%at 2>/dev/null || echo \"0\")\n\n# ===== 提交者信息（Committer - 谁提交的代码）=====\nGIT_COMMITTER=$(git log -1 --pretty=%cn 2>/dev/null || echo \"Unknown\")\nGIT_COMMITTER_EMAIL=$(git log -1 --pretty=%ce 2>/dev/null || echo \"Unknown\")\nGIT_COMMITTER_DATE=$(git log -1 --format=%cd --date=iso 2>/dev/null || echo \"Unknown\")\nGIT_COMMITTER_TIMESTAMP=$(git log -1 --format=%ct 2>/dev/null || echo \"0\")\n\n# 构建完成时间\nBUILD_COMPLETED_DATE=$(date -u +\"%Y-%m-%d %H:%M:%S UTC\")\nBUILD_COMPLETED_TIMESTAMP=$(date +%s)\n\n# 计算编译耗时（秒）\nif [ \"$BUILD_START_TIMESTAMP\" != \"0\" ]; then\n    BUILD_DURATION=$((BUILD_COMPLETED_TIMESTAMP - BUILD_START_TIMESTAMP))\nelse\n    BUILD_DURATION=\"0\"\nfi\n\n# 创建空的 plist\n/usr/libexec/PlistBuddy -c \"Clear dict\" \"$DESTINATION\" 2>/dev/null || true\n\n# ===== 添加 Git 基本信息 =====\n/usr/libexec/PlistBuddy -c \"Add :commitHash string '$GIT_COMMIT_HASH'\" \"$DESTINATION\"\n/usr/libexec/PlistBuddy -c \"Add :commitShortHash string '$GIT_COMMIT_SHORT'\" \"$DESTINATION\"\n/usr/libexec/PlistBuddy -c \"Add :branch string '$GIT_BRANCH'\" \"$DESTINATION\"\n/usr/libexec/PlistBuddy -c \"Add :commitMessage string '$GIT_COMMIT_MESSAGE'\" \"$DESTINATION\"\n\n# ===== 添加作者信息 =====\n/usr/libexec/PlistBuddy -c \"Add :author string '$GIT_AUTHOR'\" \"$DESTINATION\"\n/usr/libexec/PlistBuddy -c \"Add :authorEmail string '$GIT_AUTHOR_EMAIL'\" \"$DESTINATION\"\n/usr/libexec/PlistBuddy -c \"Add :authorDate string '$GIT_AUTHOR_DATE'\" \"$DESTINATION\"\n/usr/libexec/PlistBuddy -c \"Add :authorTimestamp string '$GIT_AUTHOR_TIMESTAMP'\" \"$DESTINATION\"\n\n# ===== 添加提交者信息 =====\n/usr/libexec/PlistBuddy -c \"Add :committer string '$GIT_COMMITTER'\" \"$DESTINATION\"\n/usr/libexec/PlistBuddy -c \"Add :committerEmail string '$GIT_COMMITTER_EMAIL'\" \"$DESTINATION\"\n/usr/libexec/PlistBuddy -c \"Add :committerDate string '$GIT_COMMITTER_DATE'\" \"$DESTINATION\"\n/usr/libexec/PlistBuddy -c \"Add :committerTimestamp string '$GIT_COMMITTER_TIMESTAMP'\" \"$DESTINATION\"\n\n# ===== 添加构建信息 =====\n/usr/libexec/PlistBuddy -c \"Add :buildStartDate string '$BUILD_START_DATE'\" \"$DESTINATION\"\n/usr/libexec/PlistBuddy -c \"Add :buildStartTimestamp string '$BUILD_START_TIMESTAMP'\" \"$DESTINATION\"\n/usr/libexec/PlistBuddy -c \"Add :buildCompletedDate string '$BUILD_COMPLETED_DATE'\" \"$DESTINATION\"\n/usr/libexec/PlistBuddy -c \"Add :buildCompletedTimestamp string '$BUILD_COMPLETED_TIMESTAMP'\" \"$DESTINATION\"\n/usr/libexec/PlistBuddy -c \"Add :buildDuration string '$BUILD_DURATION'\" \"$DESTINATION\"\n/usr/libexec/PlistBuddy -c \"Add :configuration string '$CONFIGURATION'\" \"$DESTINATION\"\n\n# 格式化编译耗时用于显示\nif [ \"$BUILD_DURATION\" != \"0\" ]; then\n    MINUTES=$((BUILD_DURATION / 60))\n    SECONDS=$((BUILD_DURATION % 60))\n    if [ $MINUTES -gt 0 ]; then\n        DURATION_DISPLAY=\"${MINUTES} 分 ${SECONDS} 秒\"\n    else\n        DURATION_DISPLAY=\"${SECONDS} 秒\"\n    fi\nelse\n    DURATION_DISPLAY=\"未知\"\nfi\n\necho \"✅ BuildInfo.plist 创建成功\"\necho \"🌿 分支: $GIT_BRANCH\"\necho \"💬 信息: $GIT_COMMIT_MESSAGE\"\necho \"📝 提交: $GIT_COMMIT_SHORT\"\necho \"✍️ 作者: $GIT_AUTHOR <$GIT_AUTHOR_EMAIL>\"\necho \"📅 作者时间: $GIT_AUTHOR_DATE\"\necho \"👤 提交者: $GIT_COMMITTER <$GIT_COMMITTER_EMAIL>\"\necho \"📅 提交者时间: $GIT_COMMITTER_DATE\"\necho \"📦 编译配置: $CONFIGURATION\"\necho \"⏱️ 编译开始: $BUILD_START_DATE\"\necho \"🔨 编译完成: $BUILD_COMPLETED_DATE\"\necho \"⏳ 编译耗时: $DURATION_DISPLAY\"\n";
+		};
 		918B1D8AC434ADB649B5DFC4 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -343,6 +382,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				607FACD81AFB9204008FA782 /* ViewController.swift in Sources */,
+				50F5CD482EDB31B8005BE35A /* BuildInfo.swift in Sources */,
 				607FACD61AFB9204008FA782 /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
